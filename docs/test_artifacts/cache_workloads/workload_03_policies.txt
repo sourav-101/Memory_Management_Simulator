@@ -1,0 +1,259 @@
+# ============================================
+# CACHE WORKLOAD 3: Replacement Policy Comparison
+# ============================================
+# Purpose: Compare FIFO, LRU, and LFU replacement policies
+# Expected: Different hit rates for certain access patterns
+
+# ============================================
+# Test 1: Sequential Access (All Policies Similar)
+# ============================================
+
+# FIFO Policy
+policy fifo
+init
+reset
+read 0 100
+stats
+
+# Expected: ~98% hit rate
+
+# LRU Policy
+policy lru
+init
+reset
+read 0 100
+stats
+
+# Expected: ~98% hit rate (similar to FIFO)
+
+# LFU Policy
+policy lfu
+init
+reset
+read 0 100
+stats
+
+# Expected: ~98% hit rate (similar to FIFO)
+
+# Conclusion: For pure sequential access, policy doesn't matter much
+
+# ============================================
+# Test 2: Repeated Access Pattern
+# ============================================
+
+# FIFO Policy
+policy fifo
+init
+reset
+access 100
+access 200
+access 300
+access 100
+access 200
+access 300
+access 100
+access 200
+access 300
+stats
+
+# Expected: Moderate hit rate
+
+# LRU Policy
+policy lru
+init
+reset
+access 100
+access 200
+access 300
+access 100
+access 200
+access 300
+access 100
+access 200
+access 300
+stats
+
+# Expected: Better hit rate (keeps recently used)
+
+# LFU Policy
+policy lfu
+init
+reset
+access 100
+access 200
+access 300
+access 100
+access 200
+access 300
+access 100
+access 200
+access 300
+stats
+
+# Expected: Good hit rate (keeps frequently used)
+
+# ============================================
+# Test 3: Loop Pattern
+# ============================================
+
+# LRU should excel here
+
+# FIFO
+policy fifo
+init
+reset
+access 1000
+access 2000
+access 3000
+access 1000
+access 2000
+access 3000
+stats
+
+# LRU
+policy lru
+init
+reset
+access 1000
+access 2000
+access 3000
+access 1000
+access 2000
+access 3000
+stats
+
+# LFU
+policy lfu
+init
+reset
+access 1000
+access 2000
+access 3000
+access 1000
+access 2000
+access 3000
+stats
+
+# ============================================
+# Test 4: Access Once, Then Reuse
+# ============================================
+
+# LRU best, FIFO worst
+
+# FIFO
+policy fifo
+init
+reset
+access 100
+access 200
+access 300
+access 400
+access 500
+access 100
+stats
+
+# LRU
+policy lru
+init
+reset
+access 100
+access 200
+access 300
+access 400
+access 500
+access 100
+stats
+
+# LFU
+policy lfu
+init
+reset
+access 100
+access 200
+access 300
+access 400
+access 500
+access 100
+stats
+
+# ============================================
+# Test 5: Random Access (All Policies Similar)
+# ============================================
+
+# FIFO
+policy fifo
+init
+reset
+random 500
+stats
+
+# LRU
+policy lru
+init
+reset
+random 500
+stats
+
+# LFU
+policy lfu
+init
+reset
+random 500
+stats
+
+# Expected: Similar low hit rates for all (25-40%)
+
+# ============================================
+# Test 6: Frequency vs Recency
+# ============================================
+
+# Access one address many times, then others
+
+# FIFO
+policy fifo
+init
+reset
+access 1000
+access 1000
+access 1000
+access 1000
+access 1000
+access 2000
+access 3000
+access 4000
+access 1000
+stats
+
+# LRU (keeps recent)
+policy lru
+init
+reset
+access 1000
+access 1000
+access 1000
+access 1000
+access 1000
+access 2000
+access 3000
+access 4000
+access 1000
+stats
+
+# LFU (keeps frequent)
+policy lfu
+init
+reset
+access 1000
+access 1000
+access 1000
+access 1000
+access 1000
+access 2000
+access 3000
+access 4000
+access 1000
+stats
+
+# Expected: LFU might keep 1000 due to high frequency
+
+exit

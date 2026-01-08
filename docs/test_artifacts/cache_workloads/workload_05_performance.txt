@@ -1,0 +1,226 @@
+# ============================================
+# CACHE WORKLOAD 5: Performance Patterns
+# ============================================
+# Purpose: Compare performance of different access patterns
+# Expected: Sequential >> Random access
+
+init
+reset
+
+# ============================================
+# Test 1: Best Case - Sequential Access
+# ============================================
+
+reset
+
+read 0 1000
+
+stats
+
+# Expected:
+# - Hit rate: 95-98%
+# - Excellent performance due to spatial locality
+# - ~16 misses (one per 64-byte block)
+
+# ============================================
+# Test 2: Worst Case - Random Access
+# ============================================
+
+reset
+
+random 1000
+
+stats
+
+# Expected:
+# - Hit rate: 25-40%
+# - Poor performance due to no locality
+# - Many cache misses
+
+# ============================================
+# Test 3: Temporal Locality Pattern
+# ============================================
+
+reset
+
+# Access small set repeatedly
+access 1000
+access 2000
+access 3000
+access 1000
+access 2000
+access 3000
+access 1000
+access 2000
+access 3000
+
+stats
+
+# Expected:
+# - Hit rate: ~66%
+# - Good temporal locality
+
+# ============================================
+# Test 4: Strided Access
+# ============================================
+
+reset
+
+# Access every 256 bytes (multiple blocks)
+access 0
+access 256
+access 512
+access 768
+access 1024
+access 1280
+access 1536
+access 1792
+
+stats
+
+# Expected:
+# - All misses (each is new block)
+# - Poor spatial locality
+
+# ============================================
+# Test 5: Loop Simulation
+# ============================================
+
+reset
+
+# Simulate loop: for(i=0; i<10; i++) access[100], access[200]
+access 100
+access 200
+access 100
+access 200
+access 100
+access 200
+access 100
+access 200
+access 100
+access 200
+
+stats
+
+# Expected:
+# - First 2: MISS
+# - Rest: HIT
+# - Hit rate: 80%
+
+# ============================================
+# Test 6: Mixed Pattern
+# ============================================
+
+reset
+
+# Mix of sequential and random
+read 0 100
+random 50
+read 1000 100
+random 50
+
+stats
+
+# Expected:
+# - Moderate hit rate (better than pure random)
+# - Sequential portions boost performance
+
+# ============================================
+# Test 7: Block-Aligned vs Unaligned Access
+# ============================================
+
+reset
+
+# Access at block boundaries
+access 0
+access 64
+access 128
+access 192
+
+stats
+
+# All miss (different blocks)
+
+reset
+
+# Access within same blocks
+access 100
+access 101
+access 102
+access 103
+
+stats
+
+# First miss, rest hit (same block)
+
+# ============================================
+# Test 8: Cache Pollution Test
+# ============================================
+
+reset
+
+# Establish working set
+access 1000
+access 2000
+access 3000
+
+# Pollute cache with many other accesses
+random 500
+
+# Try to access working set again
+access 1000
+access 2000
+access 3000
+
+stats
+
+# Expected: Working set likely evicted, misses occur
+
+# ============================================
+# Test 9: Optimal Access Pattern
+# ============================================
+
+reset
+
+# Perfect sequential access
+read 0 500
+
+stats
+
+# Expected: Best possible hit rate (~98%)
+
+# ============================================
+# Test 10: Performance Summary
+# ============================================
+
+# Compare all patterns
+
+# Sequential
+reset
+read 0 1000
+stats
+
+# Random
+reset
+random 1000
+stats
+
+# Temporal
+reset
+access 100
+access 100
+access 100
+access 100
+stats
+
+# Mixed
+reset
+read 0 500
+random 500
+stats
+
+# Show clear performance differences
+
+config
+
+exit

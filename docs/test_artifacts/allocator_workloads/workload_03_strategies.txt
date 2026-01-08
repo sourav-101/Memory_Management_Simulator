@@ -1,0 +1,169 @@
+# ============================================
+# ALLOCATOR WORKLOAD 3: Strategy Comparison
+# ============================================
+# Purpose: Compare First Fit, Best Fit, and Worst Fit strategies
+# Expected: Different allocation behavior for same scenario
+
+# ============================================
+# Test Setup: Create Gaps of Different Sizes
+# ============================================
+
+# Common setup for all strategies:
+# - Allocate 4 blocks
+# - Free blocks 2 and 4
+# - Allocate 50 bytes
+# - Observe where it goes
+
+# ============================================
+# Strategy 1: First Fit
+# ============================================
+
+init 1000 first
+malloc 100
+malloc 100
+malloc 100
+malloc 100
+
+dump
+
+# Create gaps
+free 2
+free 4
+
+dump
+
+# Now allocate 50 bytes
+malloc 50
+
+dump
+
+# Expected: 50 bytes allocated in FIRST available gap (block 2's space)
+# Result: [100 USED][50 USED][50 FREE][100 USED][50 FREE]
+
+stats
+
+# ============================================
+# Strategy 2: Best Fit
+# ============================================
+
+init 1000 best
+malloc 100
+malloc 100
+malloc 100
+malloc 100
+
+dump
+
+# Create same gaps
+free 2
+free 4
+
+dump
+
+# Allocate 50 bytes with Best Fit
+malloc 50
+
+dump
+
+# Expected: 50 bytes allocated in gap that fits best
+# Both gaps are 100 bytes, so behavior may be similar to First Fit
+# Result: [100 USED][50 USED][50 FREE][100 USED][50 FREE]
+
+stats
+
+# ============================================
+# Strategy 3: Worst Fit
+# ============================================
+
+init 1000 worst
+malloc 100
+malloc 100
+malloc 100
+malloc 100
+
+dump
+
+# Create same gaps
+free 2
+free 4
+
+dump
+
+# Allocate 50 bytes with Worst Fit
+malloc 50
+
+dump
+
+# Expected: 50 bytes allocated in LARGEST available gap
+# After the 4 allocated blocks, there's a large free space
+# So it might go to the end free block if it's largest
+# Result: [100 USED][100 FREE][100 USED][100 FREE][50 USED][550 FREE]
+
+stats
+
+# ============================================
+# Comparison: Different Scenario
+# ============================================
+
+# Create varied-size gaps
+
+init 1000 first
+malloc 200
+malloc 50
+malloc 300
+malloc 50
+
+free 2
+free 4
+
+dump
+
+# Gaps: 50 bytes and 50 bytes, large free at end
+
+malloc 40
+
+dump
+
+# First Fit: Uses first 50-byte gap
+
+# ============================================
+
+init 1000 best
+malloc 200
+malloc 50
+malloc 300
+malloc 50
+
+free 2
+free 4
+
+dump
+
+malloc 40
+
+dump
+
+# Best Fit: Uses 50-byte gap (perfect fit for 40)
+
+# ============================================
+
+init 1000 worst
+malloc 200
+malloc 50
+malloc 300
+malloc 50
+
+free 2
+free 4
+
+dump
+
+malloc 40
+
+dump
+
+# Worst Fit: Uses large free space at end
+
+stats
+
+exit

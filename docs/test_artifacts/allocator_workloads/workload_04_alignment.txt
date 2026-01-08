@@ -1,0 +1,109 @@
+# ============================================
+# ALLOCATOR WORKLOAD 4: Alignment Impact
+# ============================================
+# Purpose: Demonstrate effect of different alignment values
+# Expected: Higher alignment = more internal fragmentation
+
+# ============================================
+# Test 1: No Alignment (Exact Fit)
+# ============================================
+
+init 1024 first
+align 1
+
+malloc 100
+malloc 150
+malloc 73
+
+dump
+stats
+
+# Expected:
+# - 100 → 100 bytes (0 waste)
+# - 150 → 150 bytes (0 waste)
+# - 73 → 73 bytes (0 waste)
+# - Internal fragmentation: 0.00%
+
+# ============================================
+# Test 2: 8-byte Alignment
+# ============================================
+
+init 1024 first
+align 8
+
+malloc 100
+malloc 150
+malloc 73
+
+dump
+stats
+
+# Expected:
+# - 100 → 104 bytes (4 waste) = 3.85%
+# - 150 → 152 bytes (2 waste) = 1.32%
+# - 73 → 80 bytes (7 waste) = 8.75%
+# - Internal fragmentation: ~4-5%
+
+# ============================================
+# Test 3: 16-byte Alignment
+# ============================================
+
+init 1024 first
+align 16
+
+malloc 100
+malloc 150
+malloc 73
+
+dump
+stats
+
+# Expected:
+# - 100 → 112 bytes (12 waste) = 10.71%
+# - 150 → 160 bytes (10 waste) = 6.25%
+# - 73 → 80 bytes (7 waste) = 8.75%
+# - Internal fragmentation: ~8-10%
+
+# ============================================
+# Test 4: 32-byte Alignment
+# ============================================
+
+init 1024 first
+align 32
+
+malloc 100
+malloc 150
+malloc 73
+
+dump
+stats
+
+# Expected:
+# - 100 → 128 bytes (28 waste) = 21.88%
+# - 150 → 160 bytes (10 waste) = 6.25%
+# - 73 → 96 bytes (23 waste) = 23.96%
+# - Internal fragmentation: ~15-20%
+
+# ============================================
+# Test 5: Extreme Alignment (64 bytes)
+# ============================================
+
+init 1024 first
+align 64
+
+malloc 100
+malloc 150
+malloc 73
+
+dump
+stats
+
+# Expected:
+# - 100 → 128 bytes (28 waste) = 21.88%
+# - 150 → 192 bytes (42 waste) = 21.88%
+# - 73 → 128 bytes (55 waste) = 42.97%
+# - Internal fragmentation: ~25-30%
+
+# Conclusion: Higher alignment causes more waste
+
+exit

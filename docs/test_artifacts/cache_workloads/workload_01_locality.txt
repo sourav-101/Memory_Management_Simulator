@@ -1,0 +1,161 @@
+# ============================================
+# CACHE WORKLOAD 1: Locality Testing
+# ============================================
+# Purpose: Demonstrate temporal and spatial locality
+# Expected: High hit rates with good locality
+
+init
+reset
+
+# ============================================
+# Test 1: Cold Cache (All Misses)
+# ============================================
+
+access 0
+access 64
+access 128
+access 192
+
+stats
+
+# Expected:
+# - All 4 accesses: MISS
+# - Hit rate: 0.00%
+# - Memory accesses: 4
+
+# ============================================
+# Test 2: Temporal Locality (Repeated Access)
+# ============================================
+
+reset
+
+# Access same address multiple times
+access 1000
+access 1000
+access 1000
+access 1000
+access 1000
+
+stats
+
+# Expected:
+# - First access: MISS
+# - Next 4 accesses: HIT
+# - Hit rate: 80.00% (4 hits / 5 total)
+# - Demonstrates temporal locality benefit
+
+# ============================================
+# Test 3: Spatial Locality (Sequential Access)
+# ============================================
+
+reset
+
+# Sequential access pattern
+read 0 100
+
+stats
+
+# Expected:
+# - Hit rate: 95-98%
+# - Explanation: Each cache block is 64 bytes
+#   First access loads block [0-63], next 63 accesses hit
+#   Access 64 loads block [64-127], next 63 accesses hit
+#   Pattern repeats
+# - Demonstrates spatial locality benefit
+
+# ============================================
+# Test 4: Within Same Cache Block
+# ============================================
+
+reset
+
+# Access addresses within same 64-byte block
+access 100
+access 101
+access 102
+access 103
+access 104
+
+stats
+
+# Expected:
+# - First access (100): MISS (loads block [64-127])
+# - Next 4 accesses: HIT (all in same block)
+# - Hit rate: 80.00%
+
+# ============================================
+# Test 5: Spatial Locality with Gaps
+# ============================================
+
+reset
+
+# Access every 64 bytes (different blocks)
+access 0
+access 64
+access 128
+access 192
+access 256
+
+stats
+
+# Expected:
+# - All accesses: MISS (each is different block)
+# - Hit rate: 0.00%
+# - Shows importance of accessing nearby addresses
+
+# ============================================
+# Test 6: Mixed Pattern
+# ============================================
+
+reset
+
+# Mix temporal and spatial locality
+access 200
+access 201
+access 202
+access 200
+access 201
+access 202
+
+stats
+
+# Expected:
+# - First 3: MISS, MISS, MISS (but all load same block)
+# - Wait, actually:
+# - address 200 is in block [192-255]
+# - So: First MISS (loads block), next 5 HIT
+# - Hit rate: 83.33%
+
+# ============================================
+# Test 7: Large Sequential Access
+# ============================================
+
+reset
+
+read 0 1000
+
+stats
+
+# Expected:
+# - Hit rate: ~98%
+# - Very high due to spatial locality
+# - Only ~16 misses (one per 64-byte block)
+
+# ============================================
+# Test 8: Poor Locality (Random)
+# ============================================
+
+reset
+
+random 1000
+
+stats
+
+# Expected:
+# - Hit rate: 25-40%
+# - Poor because addresses are scattered
+# - Less benefit from cache blocks
+
+config
+
+exit

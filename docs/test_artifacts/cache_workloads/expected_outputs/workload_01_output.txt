@@ -1,0 +1,291 @@
+======================================
+    MULTILEVEL CACHE SIMULATOR
+======================================
+
+===== CACHE SIMULATOR COMMANDS =====
+  init                  - Initialize default 3-level cache
+  custom <L1> <L2> <L3> - Custom cache sizes (in KB)
+  policy <fifo|lru|lfu> - Set replacement policy
+  access <addr>         - Access memory address
+  read <start> <count>  - Sequential read pattern
+  write <addr> <data>   - Write to address
+  random <count>        - Random access pattern
+  stats                 - Show cache statistics
+  reset                 - Reset statistics
+  config                - Show cache configuration
+  help                  - Show this help
+  exit                  - Exit simulator
+
+> > > > > > > L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> > > > > > Access 0x0MISS
+> Access 0x40MISS
+> Access 0x80MISS
+> Access 0xc0MISS
+> > 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            0
+    Misses:          4
+    Accesses:        4
+    Hit Rate:    0.00%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          4
+    Accesses:        4
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          4
+    Accesses:        4
+    Hit Rate:    0.00%
+
+  Memory Accesses: 4
+========================================
+> > > > > > > > > > > Statistics reset
+> > > Access 0x3e8MISS
+> Access 0x3e8HIT
+> Access 0x3e8HIT
+> Access 0x3e8HIT
+> Access 0x3e8HIT
+> > 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            4
+    Misses:          1
+    Accesses:        5
+    Hit Rate:   80.00%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          1
+    Accesses:        1
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          1
+    Accesses:        1
+    Hit Rate:    0.00%
+
+  Memory Accesses: 1
+========================================
+> > > > > > > > > > > > Statistics reset
+> > > Sequential read from 0x0 for 100 accesses:
+  Hits: 98/100 (98.00%)
+> > 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:           98
+    Misses:          2
+    Accesses:      100
+    Hit Rate:   98.00%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          2
+    Accesses:        2
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          2
+    Accesses:        2
+    Hit Rate:    0.00%
+
+  Memory Accesses: 2
+========================================
+> > > > > > > > > > > > > > Statistics reset
+> > > Access 0x64MISS
+> Access 0x65HIT
+> Access 0x66HIT
+> Access 0x67HIT
+> Access 0x68HIT
+> > 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            4
+    Misses:          1
+    Accesses:        5
+    Hit Rate:   80.00%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          1
+    Accesses:        1
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          1
+    Accesses:        1
+    Hit Rate:    0.00%
+
+  Memory Accesses: 1
+========================================
+> > > > > > > > > > > Statistics reset
+> > > Access 0x0MISS
+> Access 0x40MISS
+> Access 0x80MISS
+> Access 0xc0MISS
+> Access 0x100MISS
+> > 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            0
+    Misses:          5
+    Accesses:        5
+    Hit Rate:    0.00%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          5
+    Accesses:        5
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          5
+    Accesses:        5
+    Hit Rate:    0.00%
+
+  Memory Accesses: 5
+========================================
+> > > > > > > > > > > Statistics reset
+> > > Access 0xc8MISS
+> Access 0xc9HIT
+> Access 0xcaHIT
+> Access 0xc8HIT
+> Access 0xc9HIT
+> Access 0xcaHIT
+> > 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            5
+    Misses:          1
+    Accesses:        6
+    Hit Rate:   83.33%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          1
+    Accesses:        1
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          1
+    Accesses:        1
+    Hit Rate:    0.00%
+
+  Memory Accesses: 1
+========================================
+> > > > > > > > > > > > > Statistics reset
+> > Sequential read from 0x0 for 1000 accesses:
+  Hits: 984/1000 (98.40%)
+> > 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:          984
+    Misses:         16
+    Accesses:     1000
+    Hit Rate:   98.40%
+
+  L2 Cache:
+    Hits:            0
+    Misses:         16
+    Accesses:       16
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:         16
+    Accesses:       16
+    Hit Rate:    0.00%
+
+  Memory Accesses: 16
+========================================
+> > > > > > > > > > > Statistics reset
+> > Random access pattern (1000 accesses):
+  Hits: 36/1000 (3.60%)
+> > 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:           36
+    Misses:        964
+    Accesses:     1000
+    Hit Rate:    3.60%
+
+  L2 Cache:
+    Hits:           18
+    Misses:        946
+    Accesses:      964
+    Hit Rate:    1.87%
+
+  L3 Cache:
+    Hits:            5
+    Misses:        941
+    Accesses:      946
+    Hit Rate:    0.53%
+
+  Memory Accesses: 964
+========================================
+> > > > > > > 
+========================================
+       CACHE HIERARCHY CONFIG
+========================================
+
+L1 Cache Configuration:
+  Size:          32768 bytes
+  Block size:    64 bytes
+  Associativity: Direct-mapped
+  Total lines:   512
+  Modified bit:  Supported
+  Policy:        FIFO
+
+L2 Cache Configuration:
+  Size:          262144 bytes
+  Block size:    64 bytes
+  Associativity: Direct-mapped
+  Total lines:   4096
+  Modified bit:  Supported
+  Policy:        FIFO
+
+L3 Cache Configuration:
+  Size:          8388608 bytes
+  Block size:    64 bytes
+  Associativity: Direct-mapped
+  Total lines:   131072
+  Modified bit:  Supported
+  Policy:        FIFO
+========================================
+> > Goodbye!

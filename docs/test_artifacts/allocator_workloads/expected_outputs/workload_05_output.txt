@@ -1,0 +1,607 @@
+========================================
+     MEMORY MANAGEMENT SIMULATOR
+========================================
+
+===== AVAILABLE COMMANDS =====
+  init <size>           - Initialize memory
+                          (strategy: first/best/worst)
+  align <bytes>         - Set alignment (1=off,8,16,32...)
+  malloc <size>         - Allocate memory
+  free <id>             - Free block
+  dump                  - Show memory state
+  stats                 - Show statistics
+  help                  - Show this help
+  exit                  - Exit program
+
+> > > > > > > > > > > Memory initialized: 1000 bytes
+Strategy: First Fit
+> Allocated: Block ID=1, Address=0x0000, Size=100 bytes
+> Allocated: Block ID=2, Address=0x0064, Size=100 bytes
+> Allocated: Block ID=3, Address=0x00c8, Size=100 bytes
+> > 
+===========================================
+         MEMORY VISUALIZATION
+===========================================
+
+[0x0000-0x0063] USED (ID=01) [00100 bytes]
+[0x0064-0x00c7] USED (ID=02) [00100 bytes]
+[0x00c8-0x012b] USED (ID=03) [00100 bytes]
+[0x012c-0x03e7] FREE [00700 bytes]
+
+-------------------------------------------
+ALLOCATED BLOCKS:
+  Count:           3 block(s)
+  Total size:      300 bytes
+
+FREE BLOCKS:
+  Count:           1 block(s)
+  Total size:      700 bytes
+  Largest block:   700 bytes
+
+-------------------------------------------
+FRAGMENTATION SUMMARY:
+  Internal: None
+  External: None
+===========================================
+> > > Freed: Block ID=2
+> > 
+===========================================
+         MEMORY VISUALIZATION
+===========================================
+
+[0x0000-0x0063] USED (ID=01) [00100 bytes]
+[0x0064-0x00c7] FREE [00100 bytes]
+[0x00c8-0x012b] USED (ID=03) [00100 bytes]
+[0x012c-0x03e7] FREE [00700 bytes]
+
+-------------------------------------------
+ALLOCATED BLOCKS:
+  Count:           2 block(s)
+  Total size:      200 bytes
+
+FREE BLOCKS:
+  Count:           2 block(s)
+  Total size:      800 bytes
+  Largest block:   700 bytes
+
+-------------------------------------------
+FRAGMENTATION SUMMARY:
+  Internal: None
+  External: 100 bytes scattered across 1 small block(s) (12.50%)
+===========================================
+> > > > > > Freed: Block ID=1
+Coalesced 1 adjacent free blocks
+> > 
+===========================================
+         MEMORY VISUALIZATION
+===========================================
+
+[0x0000-0x00c7] FREE [00200 bytes]
+[0x00c8-0x012b] USED (ID=03) [00100 bytes]
+[0x012c-0x03e7] FREE [00700 bytes]
+
+-------------------------------------------
+ALLOCATED BLOCKS:
+  Count:           1 block(s)
+  Total size:      100 bytes
+
+FREE BLOCKS:
+  Count:           2 block(s)
+  Total size:      900 bytes
+  Largest block:   700 bytes
+
+-------------------------------------------
+FRAGMENTATION SUMMARY:
+  Internal: None
+  External: 200 bytes scattered across 1 small block(s) (22.22%)
+===========================================
+> > > > > > Freed: Block ID=3
+Coalesced 2 adjacent free blocks
+> > 
+===========================================
+         MEMORY VISUALIZATION
+===========================================
+
+[0x0000-0x03e7] FREE [01000 bytes]
+
+-------------------------------------------
+ALLOCATED BLOCKS:
+  Count:           0 block(s)
+  Total size:      0 bytes
+
+FREE BLOCKS:
+  Count:           1 block(s)
+  Total size:      1000 bytes
+  Largest block:   1000 bytes
+
+-------------------------------------------
+FRAGMENTATION SUMMARY:
+  Internal: None
+  External: None
+===========================================
+> > > > > 
+===========================================
+       MEMORY STATISTICS REPORT
+===========================================
+
+MEMORY OVERVIEW:
+  Total memory:        00001000 bytes
+  Used memory:         00000000 bytes
+  Free memory:         00001000 bytes
+
+ALLOCATION STATISTICS:
+  Total allocations:   00000003
+  Total deallocations: 00000003
+  Failed allocations:  00000000
+  Success rate:        00100.00%
+
+FRAGMENTATION METRICS:
+  Internal frag:       00000.00%
+  External frag:       00000.00%
+
+MEMORY UTILIZATION:
+  Utilization:         00000.00%
+===========================================
+> > > > > > > > Memory initialized: 1000 bytes
+Strategy: First Fit
+> Allocated: Block ID=1, Address=0x0000, Size=100 bytes
+> Allocated: Block ID=2, Address=0x0064, Size=100 bytes
+> Allocated: Block ID=3, Address=0x00c8, Size=100 bytes
+> Allocated: Block ID=4, Address=0x012c, Size=100 bytes
+> > 
+===========================================
+         MEMORY VISUALIZATION
+===========================================
+
+[0x0000-0x0063] USED (ID=01) [00100 bytes]
+[0x0064-0x00c7] USED (ID=02) [00100 bytes]
+[0x00c8-0x012b] USED (ID=03) [00100 bytes]
+[0x012c-0x018f] USED (ID=04) [00100 bytes]
+[0x0190-0x03e7] FREE [00600 bytes]
+
+-------------------------------------------
+ALLOCATED BLOCKS:
+  Count:           4 block(s)
+  Total size:      400 bytes
+
+FREE BLOCKS:
+  Count:           1 block(s)
+  Total size:      600 bytes
+  Largest block:   600 bytes
+
+-------------------------------------------
+FRAGMENTATION SUMMARY:
+  Internal: None
+  External: None
+===========================================
+> > > Freed: Block ID=1
+> Freed: Block ID=3
+> > 
+===========================================
+         MEMORY VISUALIZATION
+===========================================
+
+[0x0000-0x0063] FREE [00100 bytes]
+[0x0064-0x00c7] USED (ID=02) [00100 bytes]
+[0x00c8-0x012b] FREE [00100 bytes]
+[0x012c-0x018f] USED (ID=04) [00100 bytes]
+[0x0190-0x03e7] FREE [00600 bytes]
+
+-------------------------------------------
+ALLOCATED BLOCKS:
+  Count:           2 block(s)
+  Total size:      200 bytes
+
+FREE BLOCKS:
+  Count:           3 block(s)
+  Total size:      800 bytes
+  Largest block:   600 bytes
+
+-------------------------------------------
+FRAGMENTATION SUMMARY:
+  Internal: None
+  External: 200 bytes scattered across 2 small block(s) (25.00%)
+===========================================
+> > > > > 
+===========================================
+       MEMORY STATISTICS REPORT
+===========================================
+
+MEMORY OVERVIEW:
+  Total memory:        00001000 bytes
+  Used memory:         00000200 bytes
+  Free memory:         00000800 bytes
+
+ALLOCATION STATISTICS:
+  Total allocations:   00000004
+  Total deallocations: 00000002
+  Failed allocations:  00000000
+  Success rate:        00100.00%
+
+FRAGMENTATION METRICS:
+  Internal frag:       00000.00%
+  External frag:       00025.00%
+
+MEMORY UTILIZATION:
+  Utilization:         00020.00%
+===========================================
+> > > > > > > > Memory initialized: 1000 bytes
+Strategy: First Fit
+> Allocated: Block ID=1, Address=0x0000, Size=50 bytes
+> Allocated: Block ID=2, Address=0x0032, Size=50 bytes
+> Allocated: Block ID=3, Address=0x0064, Size=50 bytes
+> Allocated: Block ID=4, Address=0x0096, Size=50 bytes
+> Allocated: Block ID=5, Address=0x00c8, Size=50 bytes
+> > 
+===========================================
+         MEMORY VISUALIZATION
+===========================================
+
+[0x0000-0x0031] USED (ID=01) [00050 bytes]
+[0x0032-0x0063] USED (ID=02) [00050 bytes]
+[0x0064-0x0095] USED (ID=03) [00050 bytes]
+[0x0096-0x00c7] USED (ID=04) [00050 bytes]
+[0x00c8-0x00f9] USED (ID=05) [00050 bytes]
+[0x00fa-0x03e7] FREE [00750 bytes]
+
+-------------------------------------------
+ALLOCATED BLOCKS:
+  Count:           5 block(s)
+  Total size:      250 bytes
+
+FREE BLOCKS:
+  Count:           1 block(s)
+  Total size:      750 bytes
+  Largest block:   750 bytes
+
+-------------------------------------------
+FRAGMENTATION SUMMARY:
+  Internal: None
+  External: None
+===========================================
+> > > Freed: Block ID=2
+> 
+===========================================
+         MEMORY VISUALIZATION
+===========================================
+
+[0x0000-0x0031] USED (ID=01) [00050 bytes]
+[0x0032-0x0063] FREE [00050 bytes]
+[0x0064-0x0095] USED (ID=03) [00050 bytes]
+[0x0096-0x00c7] USED (ID=04) [00050 bytes]
+[0x00c8-0x00f9] USED (ID=05) [00050 bytes]
+[0x00fa-0x03e7] FREE [00750 bytes]
+
+-------------------------------------------
+ALLOCATED BLOCKS:
+  Count:           4 block(s)
+  Total size:      200 bytes
+
+FREE BLOCKS:
+  Count:           2 block(s)
+  Total size:      800 bytes
+  Largest block:   750 bytes
+
+-------------------------------------------
+FRAGMENTATION SUMMARY:
+  Internal: None
+  External: 50 bytes scattered across 1 small block(s) (6.25%)
+===========================================
+> > Freed: Block ID=3
+Coalesced 1 adjacent free blocks
+> 
+===========================================
+         MEMORY VISUALIZATION
+===========================================
+
+[0x0000-0x0031] USED (ID=01) [00050 bytes]
+[0x0032-0x0095] FREE [00100 bytes]
+[0x0096-0x00c7] USED (ID=04) [00050 bytes]
+[0x00c8-0x00f9] USED (ID=05) [00050 bytes]
+[0x00fa-0x03e7] FREE [00750 bytes]
+
+-------------------------------------------
+ALLOCATED BLOCKS:
+  Count:           3 block(s)
+  Total size:      150 bytes
+
+FREE BLOCKS:
+  Count:           2 block(s)
+  Total size:      850 bytes
+  Largest block:   750 bytes
+
+-------------------------------------------
+FRAGMENTATION SUMMARY:
+  Internal: None
+  External: 100 bytes scattered across 1 small block(s) (11.76%)
+===========================================
+> > Freed: Block ID=4
+Coalesced 1 adjacent free blocks
+> 
+===========================================
+         MEMORY VISUALIZATION
+===========================================
+
+[0x0000-0x0031] USED (ID=01) [00050 bytes]
+[0x0032-0x00c7] FREE [00150 bytes]
+[0x00c8-0x00f9] USED (ID=05) [00050 bytes]
+[0x00fa-0x03e7] FREE [00750 bytes]
+
+-------------------------------------------
+ALLOCATED BLOCKS:
+  Count:           2 block(s)
+  Total size:      100 bytes
+
+FREE BLOCKS:
+  Count:           2 block(s)
+  Total size:      900 bytes
+  Largest block:   750 bytes
+
+-------------------------------------------
+FRAGMENTATION SUMMARY:
+  Internal: None
+  External: 150 bytes scattered across 1 small block(s) (16.67%)
+===========================================
+> > > > > 
+===========================================
+       MEMORY STATISTICS REPORT
+===========================================
+
+MEMORY OVERVIEW:
+  Total memory:        00001000 bytes
+  Used memory:         00000100 bytes
+  Free memory:         00000900 bytes
+
+ALLOCATION STATISTICS:
+  Total allocations:   00000005
+  Total deallocations: 00000003
+  Failed allocations:  00000000
+  Success rate:        00100.00%
+
+FRAGMENTATION METRICS:
+  Internal frag:       00000.00%
+  External frag:       00016.67%
+
+MEMORY UTILIZATION:
+  Utilization:         00010.00%
+===========================================
+> > > > > > Memory initialized: 1000 bytes
+Strategy: First Fit
+> Allocated: Block ID=1, Address=0x0000, Size=100 bytes
+> Allocated: Block ID=2, Address=0x0064, Size=100 bytes
+> Allocated: Block ID=3, Address=0x00c8, Size=100 bytes
+> > 
+===========================================
+         MEMORY VISUALIZATION
+===========================================
+
+[0x0000-0x0063] USED (ID=01) [00100 bytes]
+[0x0064-0x00c7] USED (ID=02) [00100 bytes]
+[0x00c8-0x012b] USED (ID=03) [00100 bytes]
+[0x012c-0x03e7] FREE [00700 bytes]
+
+-------------------------------------------
+ALLOCATED BLOCKS:
+  Count:           3 block(s)
+  Total size:      300 bytes
+
+FREE BLOCKS:
+  Count:           1 block(s)
+  Total size:      700 bytes
+  Largest block:   700 bytes
+
+-------------------------------------------
+FRAGMENTATION SUMMARY:
+  Internal: None
+  External: None
+===========================================
+> > > Freed: Block ID=3
+Coalesced 1 adjacent free blocks
+> 
+===========================================
+         MEMORY VISUALIZATION
+===========================================
+
+[0x0000-0x0063] USED (ID=01) [00100 bytes]
+[0x0064-0x00c7] USED (ID=02) [00100 bytes]
+[0x00c8-0x03e7] FREE [00800 bytes]
+
+-------------------------------------------
+ALLOCATED BLOCKS:
+  Count:           2 block(s)
+  Total size:      200 bytes
+
+FREE BLOCKS:
+  Count:           1 block(s)
+  Total size:      800 bytes
+  Largest block:   800 bytes
+
+-------------------------------------------
+FRAGMENTATION SUMMARY:
+  Internal: None
+  External: None
+===========================================
+> > > > Freed: Block ID=2
+Coalesced 1 adjacent free blocks
+> 
+===========================================
+         MEMORY VISUALIZATION
+===========================================
+
+[0x0000-0x0063] USED (ID=01) [00100 bytes]
+[0x0064-0x03e7] FREE [00900 bytes]
+
+-------------------------------------------
+ALLOCATED BLOCKS:
+  Count:           1 block(s)
+  Total size:      100 bytes
+
+FREE BLOCKS:
+  Count:           1 block(s)
+  Total size:      900 bytes
+  Largest block:   900 bytes
+
+-------------------------------------------
+FRAGMENTATION SUMMARY:
+  Internal: None
+  External: None
+===========================================
+> > > > Freed: Block ID=1
+Coalesced 1 adjacent free blocks
+> 
+===========================================
+         MEMORY VISUALIZATION
+===========================================
+
+[0x0000-0x03e7] FREE [01000 bytes]
+
+-------------------------------------------
+ALLOCATED BLOCKS:
+  Count:           0 block(s)
+  Total size:      0 bytes
+
+FREE BLOCKS:
+  Count:           1 block(s)
+  Total size:      1000 bytes
+  Largest block:   1000 bytes
+
+-------------------------------------------
+FRAGMENTATION SUMMARY:
+  Internal: None
+  External: None
+===========================================
+> > > > 
+===========================================
+       MEMORY STATISTICS REPORT
+===========================================
+
+MEMORY OVERVIEW:
+  Total memory:        00001000 bytes
+  Used memory:         00000000 bytes
+  Free memory:         00001000 bytes
+
+ALLOCATION STATISTICS:
+  Total allocations:   00000003
+  Total deallocations: 00000003
+  Failed allocations:  00000000
+  Success rate:        00100.00%
+
+FRAGMENTATION METRICS:
+  Internal frag:       00000.00%
+  External frag:       00000.00%
+
+MEMORY UTILIZATION:
+  Utilization:         00000.00%
+===========================================
+> > > > > > > > Memory initialized: 1000 bytes
+Strategy: First Fit
+> Allocated: Block ID=1, Address=0x0000, Size=100 bytes
+> Allocated: Block ID=2, Address=0x0064, Size=100 bytes
+> Allocated: Block ID=3, Address=0x00c8, Size=100 bytes
+> > > Freed: Block ID=3
+Coalesced 1 adjacent free blocks
+> Freed: Block ID=2
+Coalesced 1 adjacent free blocks
+> Freed: Block ID=1
+Coalesced 1 adjacent free blocks
+> > 
+===========================================
+         MEMORY VISUALIZATION
+===========================================
+
+[0x0000-0x03e7] FREE [01000 bytes]
+
+-------------------------------------------
+ALLOCATED BLOCKS:
+  Count:           0 block(s)
+  Total size:      0 bytes
+
+FREE BLOCKS:
+  Count:           1 block(s)
+  Total size:      1000 bytes
+  Largest block:   1000 bytes
+
+-------------------------------------------
+FRAGMENTATION SUMMARY:
+  Internal: None
+  External: None
+===========================================
+> 
+===========================================
+       MEMORY STATISTICS REPORT
+===========================================
+
+MEMORY OVERVIEW:
+  Total memory:        00001000 bytes
+  Used memory:         00000000 bytes
+  Free memory:         00001000 bytes
+
+ALLOCATION STATISTICS:
+  Total allocations:   00000003
+  Total deallocations: 00000003
+  Failed allocations:  00000000
+  Success rate:        00100.00%
+
+FRAGMENTATION METRICS:
+  Internal frag:       00000.00%
+  External frag:       00000.00%
+
+MEMORY UTILIZATION:
+  Utilization:         00000.00%
+===========================================
+> > > > > Memory initialized: 1000 bytes
+Strategy: First Fit
+> Allocated: Block ID=1, Address=0x0000, Size=100 bytes
+> Allocated: Block ID=2, Address=0x0064, Size=100 bytes
+> Allocated: Block ID=3, Address=0x00c8, Size=100 bytes
+> > Freed: Block ID=1
+> Freed: Block ID=2
+Coalesced 1 adjacent free blocks
+> Freed: Block ID=3
+Coalesced 2 adjacent free blocks
+> > 
+===========================================
+         MEMORY VISUALIZATION
+===========================================
+
+[0x0000-0x03e7] FREE [01000 bytes]
+
+-------------------------------------------
+ALLOCATED BLOCKS:
+  Count:           0 block(s)
+  Total size:      0 bytes
+
+FREE BLOCKS:
+  Count:           1 block(s)
+  Total size:      1000 bytes
+  Largest block:   1000 bytes
+
+-------------------------------------------
+FRAGMENTATION SUMMARY:
+  Internal: None
+  External: None
+===========================================
+> 
+===========================================
+       MEMORY STATISTICS REPORT
+===========================================
+
+MEMORY OVERVIEW:
+  Total memory:        00001000 bytes
+  Used memory:         00000000 bytes
+  Free memory:         00001000 bytes
+
+ALLOCATION STATISTICS:
+  Total allocations:   00000003
+  Total deallocations: 00000003
+  Failed allocations:  00000000
+  Success rate:        00100.00%
+
+FRAGMENTATION METRICS:
+  Internal frag:       00000.00%
+  External frag:       00000.00%
+
+MEMORY UTILIZATION:
+  Utilization:         00000.00%
+===========================================
+> > > > Goodbye!

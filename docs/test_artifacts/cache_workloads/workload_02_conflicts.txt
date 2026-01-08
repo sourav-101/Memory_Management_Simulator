@@ -1,0 +1,183 @@
+# ============================================
+# CACHE WORKLOAD 2: Cache Conflicts
+# ============================================
+# Purpose: Demonstrate direct-mapped cache conflicts
+# Expected: Low hit rates due to address conflicts
+
+init
+config
+
+# ============================================
+# Test 1: Basic Conflict
+# ============================================
+
+reset
+
+# Addresses 0 and 32768 map to same L1 cache line
+# L1 has 512 lines: (addr / 64) % 512
+# 0 → line 0
+# 32768 = 512 * 64 → line 0
+
+access 0
+access 32768
+access 0
+access 32768
+
+stats
+
+# Expected:
+# - All 4 accesses: MISS
+# - Hit rate: 0.00%
+# - They keep evicting each other
+
+# ============================================
+# Test 2: Multiple Conflicts
+# ============================================
+
+reset
+
+# Multiple addresses that conflict
+access 0
+access 32768
+access 65536
+access 0
+access 32768
+access 65536
+
+stats
+
+# Expected:
+# - All MISS (all map to line 0)
+# - Hit rate: 0.00%
+
+# ============================================
+# Test 3: Conflict vs Non-Conflict
+# ============================================
+
+reset
+
+# Non-conflicting addresses
+access 0
+access 64
+access 0
+access 64
+
+stats
+
+# Expected:
+# - 0: MISS, 64: MISS, 0: HIT, 64: HIT
+# - Hit rate: 50.00%
+# - They don't conflict (different cache lines)
+
+reset
+
+# Conflicting addresses
+access 0
+access 32768
+access 0
+access 32768
+
+stats
+
+# Expected:
+# - All MISS
+# - Hit rate: 0.00%
+# - Clear difference from non-conflicting
+
+# ============================================
+# Test 4: Working Set That Fits
+# ============================================
+
+reset
+
+# Small working set (fits in cache)
+access 0
+access 64
+access 128
+access 192
+access 256
+access 0
+access 64
+access 128
+access 192
+access 256
+
+stats
+
+# Expected:
+# - First 5: MISS
+# - Next 5: HIT
+# - Hit rate: 50.00%
+# - Working set fits in cache
+
+# ============================================
+# Test 5: Working Set That Conflicts
+# ============================================
+
+reset
+
+# Working set that creates conflicts
+access 0
+access 32768
+access 65536
+access 0
+access 32768
+access 65536
+
+stats
+
+# Expected:
+# - All MISS (all map to same line)
+# - Hit rate: 0.00%
+# - Even though it's a small working set!
+
+# ============================================
+# Test 6: Partial Conflicts
+# ============================================
+
+reset
+
+# Mix of conflicting and non-conflicting
+access 0
+access 64
+access 32768
+access 0
+access 64
+access 32768
+
+stats
+
+# Expected:
+# - 0 and 32768 conflict
+# - 64 doesn't conflict with either
+# - Mixed hit rate
+
+# ============================================
+# Test 7: Demonstrating the Problem
+# ============================================
+
+reset
+
+# Same address multiple times (good)
+access 5000
+access 5000
+access 5000
+access 5000
+
+stats
+
+# Expected: High hit rate (temporal locality)
+
+reset
+
+# Conflicting addresses (bad)
+access 5000
+access 37768
+access 5000
+access 37768
+
+stats
+
+# Expected: Low hit rate (conflicts)
+
+exit

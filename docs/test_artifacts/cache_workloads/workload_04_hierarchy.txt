@@ -1,0 +1,160 @@
+# ============================================
+# CACHE WORKLOAD 4: Cache Hierarchy
+# ============================================
+# Purpose: Demonstrate multi-level cache behavior
+# Expected: Miss propagation through levels
+
+init
+config
+
+# ============================================
+# Test 1: Single Access Through Hierarchy
+# ============================================
+
+reset
+
+# First access to address
+access 10000
+
+stats
+
+# Expected:
+# - L1: 1 miss
+# - L2: 1 miss (propagated from L1)
+# - L3: 1 miss (propagated from L2)
+# - Memory: 1 access
+
+# Second access to same address
+access 10000
+
+stats
+
+# Expected:
+# - L1: 1 hit (stops here)
+# - L2: still 1 access (not accessed again)
+# - L3: still 1 access
+# - Memory: still 1 access
+
+# ============================================
+# Test 2: L1 Miss, L2 Hit Scenario
+# ============================================
+
+# This is hard to demonstrate in direct-mapped
+# But conceptually:
+# If data gets evicted from L1 but stays in L2,
+# next access misses L1 but hits L2
+
+reset
+
+# Access many addresses to fill L1
+read 0 1000
+
+stats
+
+# Note L1, L2, L3 statistics
+
+# Now access an early address again
+access 0
+
+stats
+
+# If it was evicted from L1, might hit in L2
+
+# ============================================
+# Test 3: Cold Start Cascade
+# ============================================
+
+reset
+
+# Access several new addresses
+access 5000
+access 10000
+access 15000
+
+stats
+
+# Expected:
+# - Each address misses all three levels
+# - L1 misses: 3
+# - L2 misses: 3
+# - L3 misses: 3
+# - Memory accesses: 3
+
+# ============================================
+# Test 4: Warm Cache Benefits
+# ============================================
+
+reset
+
+# Warm up cache
+read 0 50
+
+stats
+
+# Note hit rates
+
+# Access same range again
+read 0 50
+
+stats
+
+# Expected:
+# - Second pass: much higher hit rate
+# - Most hits at L1 level
+
+# ============================================
+# Test 5: Working Set in L1
+# ============================================
+
+reset
+
+# Small working set that fits in L1
+access 0
+access 64
+access 128
+access 192
+access 0
+access 64
+access 128
+access 192
+
+stats
+
+# Expected:
+# - First 4: L1 misses (cold)
+# - Next 4: L1 hits (warm)
+# - L2 and L3 only accessed 4 times (initial misses)
+
+# ============================================
+# Test 6: Large Working Set
+# ============================================
+
+reset
+
+# Access pattern larger than L1
+read 0 10000
+
+stats
+
+# Expected:
+# - L1: Some hits, many misses
+# - L2: Catches some L1 evictions
+# - L3: Catches some L2 evictions
+# - Shows hierarchy in action
+
+# ============================================
+# Test 7: Hierarchy Efficiency
+# ============================================
+
+reset
+
+# Measure with just L1 (effectively)
+read 0 100
+stats
+
+# Note: Without hierarchy, every L1 miss = memory access
+# With hierarchy: L1 miss might hit L2 or L3
+
+config
+
+exit

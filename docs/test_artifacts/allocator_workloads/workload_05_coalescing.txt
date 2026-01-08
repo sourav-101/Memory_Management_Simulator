@@ -1,0 +1,164 @@
+# ============================================
+# ALLOCATOR WORKLOAD 5: Coalescing Verification
+# ============================================
+# Purpose: Verify correct block coalescing behavior
+# Expected: Adjacent free blocks merge, non-adjacent don't
+
+# ============================================
+# Test 1: Adjacent Free Blocks (Should Coalesce)
+# ============================================
+
+init 1000 first
+malloc 100
+malloc 100
+malloc 100
+
+dump
+
+# Free middle block
+free 2
+
+dump
+
+# Expected: [100 USED][100 FREE][100 USED][700 FREE]
+# Block 2 is FREE, but not coalesced yet (no adjacent free)
+
+# Free first block
+free 1
+
+dump
+
+# Expected: [200 FREE][100 USED][700 FREE]
+# Blocks 1 and 2 coalesced into single 200-byte free block
+
+# Free last allocated block
+free 3
+
+dump
+
+# Expected: [1000 FREE]
+# All blocks coalesced into single large block
+
+stats
+
+# Expected: 0% fragmentation, 100% free
+
+# ============================================
+# Test 2: Non-Adjacent Free Blocks (Should NOT Coalesce)
+# ============================================
+
+init 1000 first
+malloc 100
+malloc 100
+malloc 100
+malloc 100
+
+dump
+
+# Free non-adjacent blocks
+free 1
+free 3
+
+dump
+
+# Expected: [100 FREE][100 USED][100 FREE][100 USED][600 FREE]
+# Blocks 1 and 3 remain separate (block 2 is between them)
+
+stats
+
+# Expected: External fragmentation > 0% (scattered free blocks)
+
+# ============================================
+# Test 3: Multiple Adjacent Blocks
+# ============================================
+
+init 1000 first
+malloc 50
+malloc 50
+malloc 50
+malloc 50
+malloc 50
+
+dump
+
+# Free blocks 2, 3, 4 (three adjacent)
+free 2
+dump
+
+free 3
+dump
+
+free 4
+dump
+
+# Expected: After all three freed, they coalesce into single 150-byte block
+# Result: [50 USED][150 FREE][50 USED][700 FREE]
+
+stats
+
+# ============================================
+# Test 4: Coalescing at Boundaries
+# ============================================
+
+init 1000 first
+malloc 100
+malloc 100
+malloc 100
+
+dump
+
+# Free all blocks in order
+free 3
+dump
+# Expected: [100 USED][100 USED][100 FREE][700 FREE]
+# Blocks 3 and end free space coalesce
+
+free 2
+dump
+# Expected: [100 USED][900 FREE]
+# Blocks 2, 3, and end all coalesce
+
+free 1
+dump
+# Expected: [1000 FREE]
+# All memory coalesced
+
+stats
+
+# ============================================
+# Test 5: Coalescing Order Independence
+# ============================================
+
+# Free blocks in different order and verify same result
+
+init 1000 first
+malloc 100
+malloc 100
+malloc 100
+
+# Free in reverse order
+free 3
+free 2
+free 1
+
+dump
+stats
+
+# Expected: [1000 FREE] - same result regardless of free order
+
+# Reinitialize and free in forward order
+init 1000 first
+malloc 100
+malloc 100
+malloc 100
+
+free 1
+free 2
+free 3
+
+dump
+stats
+
+# Expected: [1000 FREE] - same result
+
+exit

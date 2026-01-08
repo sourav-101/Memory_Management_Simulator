@@ -1,0 +1,47 @@
+# ============================================
+# ALLOCATOR WORKLOAD 1: Basic Operations
+# ============================================
+# Purpose: Test fundamental allocation, deallocation, and coalescing
+# Expected: All operations succeed, proper coalescing
+
+# Initialize 1024 bytes with First Fit strategy
+init 1024 first
+
+# Display initial memory state
+dump
+
+# Test Case 1: Single Allocation
+malloc 100
+dump
+
+# Test Case 2: Multiple Allocations
+malloc 200
+malloc 150
+dump
+
+# View statistics
+stats
+
+# Test Case 3: Deallocation
+free 2
+dump
+stats
+
+# Test Case 4: Coalescing Adjacent Free Blocks
+free 1
+dump
+
+free 3
+dump
+
+# Final statistics
+stats
+
+# Expected Results:
+# - All 3 allocations succeed
+# - After free 2: Block 2 becomes FREE, external fragmentation appears
+# - After free 1: Blocks 1 and 2 coalesce into larger free block
+# - After free 3: All blocks coalesce into single 1024-byte free block
+# - Final: 0% fragmentation, 100% free memory
+
+exit

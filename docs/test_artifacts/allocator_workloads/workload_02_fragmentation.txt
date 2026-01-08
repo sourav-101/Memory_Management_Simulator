@@ -1,0 +1,67 @@
+# ============================================
+# ALLOCATOR WORKLOAD 2: Fragmentation Scenarios
+# ============================================
+# Purpose: Demonstrate internal and external fragmentation
+# Expected: Measurable fragmentation in both scenarios
+
+# ============================================
+# Part A: Internal Fragmentation
+# ============================================
+
+# Initialize with 16-byte alignment
+init 1024 first
+align 16
+
+# Allocate various sizes
+malloc 100
+malloc 150
+malloc 50
+
+# Display memory and statistics
+dump
+stats
+
+# Expected Results:
+# - 100 bytes → 112 allocated (12 wasted) = 10.71% internal frag
+# - 150 bytes → 160 allocated (10 wasted) = 6.25% internal frag
+# - 50 bytes → 64 allocated (14 wasted) = 21.88% internal frag
+# - Overall internal fragmentation > 0%
+
+# ============================================
+# Part B: External Fragmentation
+# ============================================
+
+# Reinitialize without alignment
+init 1000 first
+align 1
+
+# Create scattered allocations
+malloc 100
+malloc 100
+malloc 100
+malloc 100
+malloc 100
+
+dump
+
+# Free alternating blocks to create scattered gaps
+free 2
+free 4
+
+dump
+stats
+
+# Expected Results:
+# - Two 100-byte free blocks scattered in memory
+# - Cannot allocate 200 bytes despite having 200 bytes total free
+# - External fragmentation > 0%
+# - Multiple small free blocks reduce usability
+
+# Try to allocate 200 bytes (should fail)
+malloc 200
+
+stats
+
+# Expected: Allocation fails due to external fragmentation
+
+exit

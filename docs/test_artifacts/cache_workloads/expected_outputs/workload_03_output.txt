@@ -1,0 +1,679 @@
+======================================
+    MULTILEVEL CACHE SIMULATOR
+======================================
+
+===== CACHE SIMULATOR COMMANDS =====
+  init                  - Initialize default 3-level cache
+  custom <L1> <L2> <L3> - Custom cache sizes (in KB)
+  policy <fifo|lru|lfu> - Set replacement policy
+  access <addr>         - Access memory address
+  read <start> <count>  - Sequential read pattern
+  write <addr> <data>   - Write to address
+  random <count>        - Random access pattern
+  stats                 - Show cache statistics
+  reset                 - Reset statistics
+  config                - Show cache configuration
+  help                  - Show this help
+  exit                  - Exit simulator
+
+> > > > > > > > > > > > Policy set to FIFO (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Sequential read from 0x0 for 100 accesses:
+  Hits: 98/100 (98.00%)
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:           98
+    Misses:          2
+    Accesses:      100
+    Hit Rate:   98.00%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          2
+    Accesses:        2
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          2
+    Accesses:        2
+    Hit Rate:    0.00%
+
+  Memory Accesses: 2
+========================================
+> > > > > Policy set to LRU (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Sequential read from 0x0 for 100 accesses:
+  Hits: 98/100 (98.00%)
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:           98
+    Misses:          2
+    Accesses:      100
+    Hit Rate:   98.00%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          2
+    Accesses:        2
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          2
+    Accesses:        2
+    Hit Rate:    0.00%
+
+  Memory Accesses: 2
+========================================
+> > > > > Policy set to LFU (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Sequential read from 0x0 for 100 accesses:
+  Hits: 98/100 (98.00%)
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:           98
+    Misses:          2
+    Accesses:      100
+    Hit Rate:   98.00%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          2
+    Accesses:        2
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          2
+    Accesses:        2
+    Hit Rate:    0.00%
+
+  Memory Accesses: 2
+========================================
+> > > > > > > > > > > Policy set to FIFO (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Access 0x64MISS
+> Access 0xc8MISS
+> Access 0x12cMISS
+> Access 0x64HIT
+> Access 0xc8HIT
+> Access 0x12cHIT
+> Access 0x64HIT
+> Access 0xc8HIT
+> Access 0x12cHIT
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            6
+    Misses:          3
+    Accesses:        9
+    Hit Rate:   66.67%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          3
+    Accesses:        3
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          3
+    Accesses:        3
+    Hit Rate:    0.00%
+
+  Memory Accesses: 3
+========================================
+> > > > > Policy set to LRU (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Access 0x64MISS
+> Access 0xc8MISS
+> Access 0x12cMISS
+> Access 0x64HIT
+> Access 0xc8HIT
+> Access 0x12cHIT
+> Access 0x64HIT
+> Access 0xc8HIT
+> Access 0x12cHIT
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            6
+    Misses:          3
+    Accesses:        9
+    Hit Rate:   66.67%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          3
+    Accesses:        3
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          3
+    Accesses:        3
+    Hit Rate:    0.00%
+
+  Memory Accesses: 3
+========================================
+> > > > > Policy set to LFU (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Access 0x64MISS
+> Access 0xc8MISS
+> Access 0x12cMISS
+> Access 0x64HIT
+> Access 0xc8HIT
+> Access 0x12cHIT
+> Access 0x64HIT
+> Access 0xc8HIT
+> Access 0x12cHIT
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            6
+    Misses:          3
+    Accesses:        9
+    Hit Rate:   66.67%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          3
+    Accesses:        3
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          3
+    Accesses:        3
+    Hit Rate:    0.00%
+
+  Memory Accesses: 3
+========================================
+> > > > > > > > > > > Policy set to FIFO (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Access 0x3e8MISS
+> Access 0x7d0MISS
+> Access 0xbb8MISS
+> Access 0x3e8HIT
+> Access 0x7d0HIT
+> Access 0xbb8HIT
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            3
+    Misses:          3
+    Accesses:        6
+    Hit Rate:   50.00%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          3
+    Accesses:        3
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          3
+    Accesses:        3
+    Hit Rate:    0.00%
+
+  Memory Accesses: 3
+========================================
+> > > Policy set to LRU (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Access 0x3e8MISS
+> Access 0x7d0MISS
+> Access 0xbb8MISS
+> Access 0x3e8HIT
+> Access 0x7d0HIT
+> Access 0xbb8HIT
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            3
+    Misses:          3
+    Accesses:        6
+    Hit Rate:   50.00%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          3
+    Accesses:        3
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          3
+    Accesses:        3
+    Hit Rate:    0.00%
+
+  Memory Accesses: 3
+========================================
+> > > Policy set to LFU (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Access 0x3e8MISS
+> Access 0x7d0MISS
+> Access 0xbb8MISS
+> Access 0x3e8HIT
+> Access 0x7d0HIT
+> Access 0xbb8HIT
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            3
+    Misses:          3
+    Accesses:        6
+    Hit Rate:   50.00%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          3
+    Accesses:        3
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          3
+    Accesses:        3
+    Hit Rate:    0.00%
+
+  Memory Accesses: 3
+========================================
+> > > > > > > > > Policy set to FIFO (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Access 0x64MISS
+> Access 0xc8MISS
+> Access 0x12cMISS
+> Access 0x190MISS
+> Access 0x1f4MISS
+> Access 0x64HIT
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            1
+    Misses:          5
+    Accesses:        6
+    Hit Rate:   16.67%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          5
+    Accesses:        5
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          5
+    Accesses:        5
+    Hit Rate:    0.00%
+
+  Memory Accesses: 5
+========================================
+> > > Policy set to LRU (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Access 0x64MISS
+> Access 0xc8MISS
+> Access 0x12cMISS
+> Access 0x190MISS
+> Access 0x1f4MISS
+> Access 0x64HIT
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            1
+    Misses:          5
+    Accesses:        6
+    Hit Rate:   16.67%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          5
+    Accesses:        5
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          5
+    Accesses:        5
+    Hit Rate:    0.00%
+
+  Memory Accesses: 5
+========================================
+> > > Policy set to LFU (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Access 0x64MISS
+> Access 0xc8MISS
+> Access 0x12cMISS
+> Access 0x190MISS
+> Access 0x1f4MISS
+> Access 0x64HIT
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            1
+    Misses:          5
+    Accesses:        6
+    Hit Rate:   16.67%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          5
+    Accesses:        5
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          5
+    Accesses:        5
+    Hit Rate:    0.00%
+
+  Memory Accesses: 5
+========================================
+> > > > > > > Policy set to FIFO (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Random access pattern (500 accesses):
+  Hits: 9/500 (1.80%)
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            9
+    Misses:        491
+    Accesses:      500
+    Hit Rate:    1.80%
+
+  L2 Cache:
+    Hits:            1
+    Misses:        490
+    Accesses:      491
+    Hit Rate:    0.20%
+
+  L3 Cache:
+    Hits:            1
+    Misses:        489
+    Accesses:      490
+    Hit Rate:    0.20%
+
+  Memory Accesses: 491
+========================================
+> > > Policy set to LRU (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Random access pattern (500 accesses):
+  Hits: 17/500 (3.40%)
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:           17
+    Misses:        483
+    Accesses:      500
+    Hit Rate:    3.40%
+
+  L2 Cache:
+    Hits:            1
+    Misses:        482
+    Accesses:      483
+    Hit Rate:    0.21%
+
+  L3 Cache:
+    Hits:            1
+    Misses:        481
+    Accesses:      482
+    Hit Rate:    0.21%
+
+  Memory Accesses: 483
+========================================
+> > > Policy set to LFU (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Random access pattern (500 accesses):
+  Hits: 5/500 (1.00%)
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            5
+    Misses:        495
+    Accesses:      500
+    Hit Rate:    1.00%
+
+  L2 Cache:
+    Hits:            4
+    Misses:        491
+    Accesses:      495
+    Hit Rate:    0.81%
+
+  L3 Cache:
+    Hits:            0
+    Misses:        491
+    Accesses:      491
+    Hit Rate:    0.00%
+
+  Memory Accesses: 495
+========================================
+> > > > > > > > > > > Policy set to FIFO (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Access 0x3e8MISS
+> Access 0x3e8HIT
+> Access 0x3e8HIT
+> Access 0x3e8HIT
+> Access 0x3e8HIT
+> Access 0x7d0MISS
+> Access 0xbb8MISS
+> Access 0xfa0MISS
+> Access 0x3e8HIT
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            5
+    Misses:          4
+    Accesses:        9
+    Hit Rate:   55.56%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          4
+    Accesses:        4
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          4
+    Accesses:        4
+    Hit Rate:    0.00%
+
+  Memory Accesses: 4
+========================================
+> > > Policy set to LRU (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Access 0x3e8MISS
+> Access 0x3e8HIT
+> Access 0x3e8HIT
+> Access 0x3e8HIT
+> Access 0x3e8HIT
+> Access 0x7d0MISS
+> Access 0xbb8MISS
+> Access 0xfa0MISS
+> Access 0x3e8HIT
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            5
+    Misses:          4
+    Accesses:        9
+    Hit Rate:   55.56%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          4
+    Accesses:        4
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          4
+    Accesses:        4
+    Hit Rate:    0.00%
+
+  Memory Accesses: 4
+========================================
+> > > Policy set to LFU (reinitialize cache to apply)
+> L1 Cache initialized: 32768 bytes, 64 byte blocks, direct-mapped
+L2 Cache initialized: 262144 bytes, 64 byte blocks, direct-mapped
+L3 Cache initialized: 8388608 bytes, 64 byte blocks, direct-mapped
+3-level direct-mapped cache hierarchy initialized
+> Statistics reset
+> Access 0x3e8MISS
+> Access 0x3e8HIT
+> Access 0x3e8HIT
+> Access 0x3e8HIT
+> Access 0x3e8HIT
+> Access 0x7d0MISS
+> Access 0xbb8MISS
+> Access 0xfa0MISS
+> Access 0x3e8HIT
+> 
+========================================
+     CACHE HIERARCHY STATISTICS
+========================================
+
+  L1 Cache:
+    Hits:            5
+    Misses:          4
+    Accesses:        9
+    Hit Rate:   55.56%
+
+  L2 Cache:
+    Hits:            0
+    Misses:          4
+    Accesses:        4
+    Hit Rate:    0.00%
+
+  L3 Cache:
+    Hits:            0
+    Misses:          4
+    Accesses:        4
+    Hit Rate:    0.00%
+
+  Memory Accesses: 4
+========================================
+> > > > Goodbye!
